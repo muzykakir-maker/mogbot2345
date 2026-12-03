@@ -1,0 +1,94 @@
+!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оценка внешности</title>
+    <!-- Подключаем скрипт Telegram Web App -->
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--tg-theme-bg-color, #1c1c1e);
+            color: var(--tg-theme-text-color, #ffffff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        h2 { margin-bottom: 10px; }
+        p { color: var(--tg-theme-hint-color, #8e8e93); font-size: 14px; }
+        .btn {
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        input[type="file"] { display: none; }
+        #preview {
+            max-width: 240px;
+            max-height: 240px;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+            object-fit: cover;
+        }
+        #result {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Оценка внешности 🔥 </h2>
+    <p>Загрузите фото, чтобы узнать свой балл от 1 до 10</p>
+
+    <label class="btn">
+        Выбрать фото
+        <input type="file" id="photoInput" accept="image/*" onchange="ratePhoto(event)">
+    </label>
+
+    <img id="preview" alt="Ваше фото">
+    <div id="result"></div>
+
+    <script>
+        // Сообщаем Telegram, что приложение готово
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // Раскрываем на весь экран
+
+        function ratePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Показываем загруженное фото
+            const preview = document.getElementById('preview');
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = 'Анализируем... ⏳ ';
+
+            // Имитация работы нейросети (задержка 1.5 секунды)
+            setTimeout(() => {
+                // Генерируем случайное число от 1 до 10
+                const score = Math.floor(Math.random() * 10) + 1;
+                resultDiv.innerText = `Ваша оценка: ${score} из 10! ✨ `;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
